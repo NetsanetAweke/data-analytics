@@ -1,0 +1,18 @@
+
+Northwind Review
+
+I reviewed the Northwind tables. I would use ID columns to connect related tables, and use names, dates, and numbers for reports. Most column names are clear. In Power BI, I would keep phone numbers and postal codes as text, dates as Date, counts as whole numbers, prices and freight as currency, and Discount as a percentage. I would leave photo data out unless a report needs pictures.
+
+Categories — CategoryID is the primary key. CategoryName and Description tell me what each category is; Picture stores an image. I would use CategoryName to group products and sales. I would connect Categories to Products by CategoryID.
+
+Customers — CustomerID is the primary key and connects to Orders. CompanyName and the contact fields describe the customer. Address, City, Region, PostalCode, and Country give location; Phone and Fax are contact details. I would use customer names and locations in reports, and include contact details only when needed.
+
+Employees — EmployeeID is the primary key and connects to Orders and EmployeeTerritories. ReportsTo links an employee to another employee as their manager. Names, titles, dates, and locations describe each employee. Salary is a number that could be shown as currency. Photo and PhotoPath are usually unnecessary for analysis.
+
+EmployeeTerritories — EmployeeID and TerritoryID together form the primary key. They are also foreign keys to Employees and Territories. This table shows which employees are assigned to which territories; I could count assignments by employee or territory.
+
+Order Details — OrderID and ProductID together form the primary key. They connect to Orders and Products. UnitPrice, Quantity, and Discount describe each order line. I could calculate line sales as UnitPrice × Quantity × (1 − Discount).
+
+Orders — OrderID is the primary key. CustomerID, EmployeeID, and ShipVia connect to Customers, Employees, and Shippers. OrderDate, RequiredDate, and ShippedDate are dates useful for tracking orders and shipping time. Freight is a cost. The ShipName and ShipAddress fields describe where the order was sent; I could group orders by shipping city, region, or country.
+
+Products — ProductID is the primary key. SupplierID and CategoryID connect to Suppliers and Categories. ProductName and QuantityPerUnit describe the product. UnitPrice, UnitsInStock, UnitsOnOrder, and ReorderLevel are useful for price and inventory reports. Discontinued tells me whether a product is still active.
