@@ -1,0 +1,22 @@
+Task 1.1: Source Sheet Planning
+
+FactSales - one order line - Order ID +Line number - Data
+FactTargets - one store per month - Store Code + Month Start _Data
+DimStore - one store store_cd - Lookup
+Dimproduct - one menu item - product ID - Lookup
+Dimcategory - one  product category - category ID - Lookup
+DimEmployee - one employee - emp_id - Lookup
+DimDate -one calendar day - Date _ Lookup
+
+Task 1.2 
+
+Sales connects to store, product, Employee, and Date.
+Targets connects to Store and Date.
+Category connects to Product.
+
+Task 2.3 Prediction: 
+
+No match. The sale's Order Date Time column Date Time includes a time, while the Date table has one row pre day.
+
+A Back Bay filter could reach Sales by two routes: directly through Store, or through Employee. If both routes are active, Power BI may have an ambiguous filter path, so the model should use one active route.
+The exercise helped me understand how table relationships affect filtering and why data columns need matching values and data types. I also learned to check for multiple filter paths when a result seems unexpected.
